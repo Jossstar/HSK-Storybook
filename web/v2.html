@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <link rel="icon" href="/v2/roles/hoot/avatar.png"><title>HSK Storybook · Chinese Learning Device</title>
+  <link rel="stylesheet" href="v2.css">
+  <script type="module" src="v2.js"></script>
+</head>
+<body>
+<header><nav><strong>HSK Storybook</strong></nav></header>
+<main>
+  <div class="intro"><div><h1>HSK Storybook · Chinese Learning Device</h1><p>A Chinese study companion for international students</p></div><small id="serial"></small></div>
+  <div class="tabs" id="modes">
+    <button aria-pressed="true" data-panel="setup">First-time setup</button><button aria-pressed="false" data-panel="editor">Customize cover</button><button aria-pressed="false" data-panel="shelf">Sync learning materials</button>
+  </div>
+  <p id="notice" role="status">Checking local files…</p>
+  <div id="transfer" hidden><label for="transferBar" id="transferLabel"></label><progress id="transferBar" max="100" value="0"></progress></div>
+  <div id="setup" class="workspace panel">
+    <section><h2>HSK Storybook · Chinese Learning Device</h2>
+      <p>HSK Storybook helps international students learn Chinese. You can personalize the cover and choose your learning materials.</p>
+      <p>Start with first-time setup, then customize your cover and sync your learning materials.</p>
+      <h3>Customize cover</h3><p>Upload and crop a photo, enter your name in your language and in Chinese, then preview and update your cover.</p>
+      <h3>Sync learning materials</h3><p>Choose a study buddy and arrange 1–4 vocabulary books in study order. You can change your buddy or books later without repeating setup.</p>
+    </section>
+    <section class="summary"><h2>First-time setup</h2>
+      <p>Set up your device before you use it for the first time.</p>
+      <p>1. Connect the device to your computer with a USB data cable. Open this page in Chrome or Edge on your computer.</p>
+      <p>2. Click “Set up device” below. When prompted, select your device and allow access.</p>
+      <p>After the compatibility check, confirming setup will overwrite the existing system and materials. There’s no automatic backup, so you may lose your progress.</p>
+      <div id="setupSelection" role="status"></div>
+      <button class="primary" data-mode="init" disabled>Set up device</button>
+    </section>
+  </div>
+  <div id="shelf" class="workspace panel" hidden>
+    <div class="choices">
+      <section><h2><b>01</b>Choose a study buddy</h2><div id="roles" class="grid"></div>
+        <h3 id="artTitle"></h3><div id="poses"></div>
+        <dialog id="zoom"><h3 id="caption"></h3><canvas id="large"></canvas><form method="dialog"><button>Close</button></form></dialog></section>
+      <section><div class="row"><h2><b>02</b>Choose vocabulary books</h2><button id="recommend" disabled>Select 4 recommended books</button></div>
+        <p id="limit"></p><div id="books" class="grid"></div></section>
+    </div>
+    <section class="summary"><h2><b>03</b>Your bookshelf</h2><h3 id="title"></h3><p id="meta"></p>
+      <div id="lesson" hidden>
+        <label>Flashcard preview<select id="previewBook"></select></label>
+        <div class="lessonCard" aria-live="polite">
+          <canvas id="lessonArt" aria-label="Example sentence illustration"></canvas>
+          <strong id="lessonChinese" lang="zh-Hans" translate="no"></strong><span id="lessonPinyin"></span><span id="lessonEnglish"></span>
+        </div>
+        <label><output id="sentenceNumber" for="sentence"></output><input type="range" id="sentence" min="1" value="1" aria-label="Preview example sentences"></label>
+      </div>
+      <progress id="budget" value="0" max="1" aria-label="Storage used by vocabulary books"></progress><details><summary>Storage by partition</summary><p id="bill"></p></details><p id="warning" role="status"></p>
+      <p>Syncing replaces your books and updates artwork as needed. It leaves your firmware, cover and progress unchanged. If the device loses power, you may need to sync again.</p>
+      <button class="primary" id="connect" data-mode="books" disabled>Update study buddy and books</button>
+    </section>
+  </div>
+  <div id="editor" class="workspace panel" hidden>
+    <div class="choices"><section><h2><b>01</b>Design your cover</h2>
+      <form id="coverForm" autocomplete="off">
+        <h3>University of Chinese Academy of Sciences · Bilingual ID badge</h3>
+        <div class="fields"><label class="photoPicker">Choose photo<input id="avatar" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <button type="button" id="removePhoto" disabled>Remove photo</button></div>
+        <div id="ucasNames" class="fields">
+          <div><label><input id="showNative" type="checkbox" checked> Show name in your language</label>
+            <input id="nativeName" aria-label="Name in your language" type="text" dir="auto" value="Alex Lee" placeholder="e.g. Алина Иванова"></div>
+          <div><label><input id="showChinese" type="checkbox" checked> Show Chinese name</label>
+            <input id="chineseName" aria-label="Chinese name" type="text" value="李明" placeholder="Chinese name"></div>
+        </div>
+        <h3>Crop photo</h3><small>Upload a photo to adjust its position. If it fits the frame exactly, moving the focus automatically zooms in to make room for cropping.</small><div class="fields">
+        <label>Zoom · <output id="scaleValue" for="scale">115%</output><input id="scale" type="range" min="100" max="300" value="115"></label>
+        <label>Horizontal focus<input id="cx" type="range" min="0" max="100" value="50"></label>
+        <label>Vertical focus<input id="cy" type="range" min="0" max="100" value="50"></label></div>
+        <p id="coverError" role="status"></p>
+        <p>Only your cover will change. Your books, audio and progress will stay the same. If your device is new, complete “First-time setup” first.</p>
+      </form>
+    </section></div>
+    <section class="summary"><h2><b>02</b>Device preview</h2>
+      <div class="frame campus"><canvas id="canvas" width="240" height="320" aria-label="Cover preview in RGB565 color"></canvas></div>
+      <p id="canvasInfo">240 × 320 · RGB565</p>
+      <p id="coverBudget" role="status"></p>
+      <button class="primary" id="writeCover" data-mode="profile" disabled>Update cover</button>
+    </section>
+  </div>
+  <footer>HSK Storybook<span>ESP32-C3 / 8 MiB / Web Serial</span></footer>
+</main></body></html>

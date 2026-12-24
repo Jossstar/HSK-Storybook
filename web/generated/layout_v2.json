@@ -1,0 +1,123 @@
+{
+  "name": "hsk-storybook-v2",
+  "version": 2,
+  "flashSize": 8388608,
+  "eraseBlock": 4096,
+  "appAlignment": 65536,
+  "partitions": [
+    {
+      "label": "nvs",
+      "type": 1,
+      "subtype": 2,
+      "start": 36864,
+      "size": 24576,
+      "role": "system",
+      "protect": "keep"
+    },
+    {
+      "label": "phy_init",
+      "type": 1,
+      "subtype": 1,
+      "start": 61440,
+      "size": 4096,
+      "role": "system",
+      "protect": "keep"
+    },
+    {
+      "label": "factory",
+      "type": 0,
+      "subtype": 0,
+      "start": 65536,
+      "size": 1310720,
+      "role": "app",
+      "protect": "writable"
+    },
+    {
+      "label": "role_art",
+      "type": 1,
+      "subtype": 80,
+      "start": 1376256,
+      "size": 786432,
+      "role": "gallery",
+      "protect": "writable"
+    },
+    {
+      "label": "profile",
+      "type": 1,
+      "subtype": 81,
+      "start": 2162688,
+      "size": 262144,
+      "role": "profile",
+      "protect": "writable"
+    },
+    {
+      "label": "study",
+      "type": 1,
+      "subtype": 2,
+      "start": 2424832,
+      "size": 65536,
+      "role": "records",
+      "protect": "writable"
+    },
+    {
+      "label": "books_a",
+      "type": 1,
+      "subtype": 83,
+      "start": 2490368,
+      "size": 1007616,
+      "role": "books",
+      "protect": "writable"
+    },
+    {
+      "label": "cardid",
+      "type": 1,
+      "subtype": 2,
+      "start": 3497984,
+      "size": 16384,
+      "role": "identity",
+      "protect": "readonly"
+    },
+    {
+      "label": "books_b",
+      "type": 1,
+      "subtype": 84,
+      "start": 3514368,
+      "size": 4874240,
+      "role": "books",
+      "protect": "writable"
+    }
+  ],
+  "budgets": {
+    "app_max": 1310720,
+    "role_art_total": 786432,
+    "role_art_static": 524288,
+    "role_art_dynamic": 262144,
+    "profile_total": 262144,
+    "profile_cover_image": 153600,
+    "study_total": 65536,
+    "books_total": 5881856,
+    "install_hard_cap": 5505024,
+    "install_reserve_min": 376832,
+    "max_books_per_install": 4
+  },
+  "deviceArt": {
+    "compat_image": {
+      "width": 56,
+      "height": 32,
+      "format": "RGB565",
+      "bytes": 3584
+    },
+    "future_illustration": {
+      "width": 192,
+      "height": 112,
+      "format": "RGB565",
+      "bytes": 43008,
+      "x": 24,
+      "y": 47
+    },
+    "screen": {
+      "width": 240,
+      "height": 320
+    }
+  }
+}

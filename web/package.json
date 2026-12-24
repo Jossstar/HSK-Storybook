@@ -1,0 +1,16 @@
+{
+  "name": "hsk-storybook-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild node_modules/esptool-js/lib/index.js --bundle --format=esm --minify --outfile=vendor/esptool.js && esbuild node_modules/js-md5/src/md5.js --bundle --format=esm --minify --define:process=undefined --outfile=vendor/md5.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "esptool-js": "0.7.1",
+    "js-md5": "0.8.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "hsk-storybook-v2",
+  "version": 2,
+  "description": "HSK Storybook V2 统一 Flash 布局唯一来源。partitions.csv、构建脚本、资源工具、Web 布局与测试都必须由本文件生成或与本文件做一致性校验。",
+  "flash": {
+    "size": "0x800000",
+    "erase_block": "0x1000",
+    "app_alignment": "0x10000",
+    "head_reserved": {
+      "start": "0x000000",
+      "end": "0x010000",
+      "note": "引导程序、分区表、nvs、phy_init 合计预算 64 KiB，不得再创建覆盖引导区的 data 分区"
+    }
+  },
+  "partitions": [
+    { "label": "nvs",       "type": "0x01", "subtype": "0x02", "start": "0x009000", "size": "0x006000", "role": "system",   "protect": "keep" },
+    { "label": "phy_init",  "type": "0x01", "subtype": "0x01", "start": "0x00F000", "size": "0x001000", "role": "system",   "protect": "keep" },
+    { "label": "factory",   "type": "0x00", "subtype": "0x00", "start": "0x010000", "size": "0x140000", "role": "app",      "protect": "writable" },
+    { "label": "role_art",  "type": "0x01", "subtype": "0x50", "start": "0x150000", "size": "0x0C0000", "role": "gallery",  "protect": "writable" },
+    { "label": "profile",   "type": "0x01", "subtype": "0x51", "start": "0x210000", "size": "0x040000", "role": "profile",  "protect": "writable" },
+    { "label": "study",     "type": "0x01", "subtype": "0x02", "start": "0x250000", "size": "0x010000", "role": "records",  "protect": "writable" },
+    { "label": "books_a",   "type": "0x01", "subtype": "0x53", "start": "0x260000", "size": "0x0F6000", "role": "books",    "protect": "writable" },
+    { "label": "cardid",    "type": "0x01", "subtype": "0x02", "start": "0x356000", "size": "0x004000", "role": "identity", "protect": "readonly" },
+    { "label": "books_b",   "type": "0x01", "subtype": "0x54", "start": "0x35A000", "size": "0x4A6000", "role": "books",    "protect": "writable" }
+  ],
+  "subtype_policy": {
+    "note": "自定义数据分区使用 0x50–0x54，避开 ESP-IDF 已定义子类型（0x00–0x06、0x80–0x83）与原厂板已占用的 0x40、0x41、0x82。study 使用 NVS 子类型 0x02，必须按标签显式打开。",
+    "reserved_by_idf": ["0x00", "0x01", "0x02", "0x03", "0x04", "0x05", "0x06", "0x80", "0x81", "0x82", "0x83"],
+    "observed_vendor": ["0x40", "0x41", "0x82"]
+  },
+  "budgets": {
+    "app_max": "0x140000",
+    "role_art_total": "0x0C0000",
+    "role_art_static": "0x080000",
+    "role_art_dynamic": "0x040000",
+    "profile_total": "0x040000",
+    "profile_cover_image": "0x25800",
+    "study_total": "0x010000",
+    "books_total": "0x59C000",
+    "install_hard_cap": "0x540000",
+    "install_reserve_min": "0x5C000",
+    "max_books_per_install": 4
+  },
+  "books_policy": {
+    "note": "词书区由 books_a 与 books_b 两段组成，中间被 cardid 隔开。禁止从 books_a 起点连续写满整个词书区，禁止跨过 cardid 擦写。每块必须完全落在单个分区内，以分区标识、相对偏移、长度寻址。",
+    "preferred": "优先用 books_b 放完整册，books_a 放目录及可容纳的整册或独立音频块"
+  },
+  "device_art": {
+    "compat_image": { "width": 56, "height": 32, "format": "RGB565", "bytes": 3584 },
+    "future_illustration": { "width": 192, "height": 112, "format": "RGB565", "bytes": 43008, "x": 24, "y": 47 },
+    "screen": { "width": 240, "height": 320 }
+  }
+}

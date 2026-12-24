@@ -1,0 +1,20 @@
+#include "story_art.h"
+#include "story.h"
+
+static uint16_t rgb(uint32_t c) {
+    return (uint16_t)(((c >> 8) & 0xf800) | ((c >> 5) & 0x7e0) | ((c >> 3) & 31));
+}
+
+void story_icon(uint16_t *out, unsigned menu, uint32_t ink, uint32_t paper) {
+    static const uint16_t masks[MENU_COUNT][STORY_ICON] = {
+        {0,0x700e,0x8ff1,0x8181,0x8181,0xbdbd,0x8181,0x8181,
+         0x8181,0xbdbd,0x8181,0x8181,0x8181,0xfe7f,0x0180,0},
+        {0,0x1000,0x1c00,0x1f00,0x1fc0,0x1ff0,0x1ff8,0x1ffc,
+         0x1ffc,0x1ff8,0x1ff0,0x1fc0,0x1f00,0x1c00,0x1000,0},
+        {0,0x0ff0,0x1ff8,0x1ff8,0x1ff8,0x1ff8,0x1ff8,0x1ff8,
+         0x1ff8,0x1ff8,0x1e78,0x1c38,0x1818,0x1008,0,0}
+    };
+    for (int y = 0; y < STORY_ICON; ++y)
+        for (int x = 0; x < STORY_ICON; ++x)
+            out[STORY_ICON * y + x] = rgb(masks[menu][y] & (0x8000 >> x) ? ink : paper);
+}
