@@ -2,7 +2,17 @@
 
 面向留学生的离线汉语学习机。使用电脑选择学习伙伴、搭配 1–4 册词书并制作个人封面。同步完成后，学习者可以断开电脑，在设备上阅读中文例句、查看拼音和英文释义、听配音并复习生词。
 
-**本仓库提供 V2 源码，不是可直接烧录的发行包。** 公开版不含角色图、配音、词书、学校标识、个人照片或设备镜像。没有这些资源也可以构建网页、运行核心测试和校验分区布局。
+## [Download & flash · 下载完整离线烧录网页](https://github.com/Jossstar/HSK-Storybook/releases/latest/download/HSK-Storybook.html)
+
+**No installation required.** Download the HTML file, open it in desktop Chrome or Edge, connect the device with a USB data cable, then choose **First-time setup → Set up device**. Select the device in the browser and confirm the installation. Keep it connected until verification finishes. Setup overwrites the original system.
+
+1. 点击上方链接，下载并用电脑上的 Chrome 或 Edge 打开 `HSK-Storybook.html`。不要用群聊内置预览。无需安装开发工具或启动服务器。
+2. 用 USB 数据线连接兼容设备。首次使用选择 **First-time setup → Set up device**，授权串口，核对设备后确认写入。初始化会覆盖原系统，没有自动备份。
+3. 等待写入、校验和重启。已初始化的设备换书或改封面时，请直接使用对应栏目。
+
+离线网页包含固件、工牌模板、4 个角色、每个角色 28 册带配音的词书（共 112 份角色版本）。一次选择一个角色和 1–4 册。可将同一个 HTML 文件转发给同学。素材不适用源码 MIT 许可。
+
+**开发者注意**：GitHub 的 Source code 压缩包只含源码。完整烧录版在 [Releases](https://github.com/Jossstar/HSK-Storybook/releases)。准备好本地资源并构建网页后，可执行 `python tools/offline.py HSK-Storybook.html` 生成单文件版。
 
 [系统架构与数据流](docs/ARCHITECTURE.md) · [本地操作手册](docs/15-V2本地操作手册.md) · [分区定义](layout/v2_layout.json)
 
@@ -43,7 +53,7 @@ idf.py build
 
 编译只生成固件，不会生成词书、图库或发布清单，也不会写入设备。
 
-### 使用本地控制台
+### 开发者使用本地服务（非离线单文件版）
 
 按[操作手册](docs/15-V2本地操作手册.md)准备有权使用的工牌图层和完整 V2 资源目录，再从仓库根目录执行：
 
