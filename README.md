@@ -1,71 +1,75 @@
-# HSK Storybook
+# HSK Storybook｜随身汉语学习机
 
-面向留学生的离线汉语学习机。使用电脑选择学习伙伴、搭配 1–4 册词书并制作个人封面。同步完成后，学习者可以断开电脑，在设备上阅读中文例句、查看拼音和英文释义、听配音并复习生词。
+把 **FoloToy AI Passport** 变成一台离线汉语学习机。选一个学习伙伴，配好今天要学的词书，再做一张带照片和双语姓名的封面。拔掉数据线，就能在设备上看插画、读汉字和拼音、查英文释义、听配音、复习生词。
 
-## [Download & flash · 下载完整离线烧录网页](https://github.com/Jossstar/HSK-Storybook/releases/latest/download/HSK-Storybook.html)
+<a href="https://github.com/Jossstar/HSK-Storybook/releases/latest/download/HSK-Storybook.html"><img src="docs/images/download.png" width="348" alt="下载完整离线配置网页 · Download HSK Storybook HTML"></a>
 
-**No installation required.** Download the HTML file, open it in desktop Chrome or Edge, connect the device with a USB data cable, then choose **First-time setup → Set up device**. Select the device in the browser and confirm the installation. Keep it connected until verification finishes. Setup overwrites the original system.
+**只下载这一个文件就够了。** 用电脑上的 Chrome 或 Edge 打开 `HSK-Storybook.html`（约 108 MiB）。不用安装软件、下载源码或启动服务器。收到群文件也请先保存到电脑，不要在群聊里预览。
 
-1. 点击上方链接，下载并用电脑上的 Chrome 或 Edge 打开 `HSK-Storybook.html`。不要用群聊内置预览。无需安装开发工具或启动服务器。
-2. 用 USB 数据线连接兼容设备。首次使用选择 **First-time setup → Set up device**，授权串口，核对设备后确认写入。初始化会覆盖原系统，没有自动备份。
-3. 等待写入、校验和重启。已初始化的设备换书或改封面时，请直接使用对应栏目。
+**Quick start:** Open the downloaded HTML in desktop Chrome or Edge. Connect your compatible device with a USB data cable. For a new device, choose **First-time setup → Set up device**. Setup overwrites the original system without a backup. Already set up? Go straight to **Customize cover** or **Sync learning materials**.
 
-离线网页包含固件、工牌模板、4 个角色、每个角色 28 册带配音的词书（共 112 份角色版本）。一次选择一个角色和 1–4 册。可将同一个 HTML 文件转发给同学。素材不适用源码 MIT 许可。
+[首次安装](#setup) · [制作封面](#cover) · [选伙伴与词书](#books) · [详细使用指南与故障排查](docs/使用指南.md)
 
-**开发者注意**：GitHub 的 Source code 压缩包只含源码。完整烧录版在 [Releases](https://github.com/Jossstar/HSK-Storybook/releases)。准备好本地资源并构建网页后，可执行 `python tools/offline.py HSK-Storybook.html` 生成单文件版。
+## 可以学什么？
 
-[系统架构与数据流](docs/ARCHITECTURE.md) · [本地操作手册](docs/15-V2本地操作手册.md) · [分区定义](layout/v2_layout.json)
+从「胡特爱读汉语书。」这样的例句开始，看插画猜意思，对照拼音试着朗读，再听设备上的配音。想先看看难度？不用接设备，直接打开 **Sync learning materials**，拖动右侧的 **Sentence** 滑块就能翻看例句。
 
-## 三个入口
+- **4 位伙伴**：胡特、朱迪、小林、彼得。点击角色下方的小图可以放大看插画。
+- **28 册有声词书**：每位伙伴都有同一套 28 册，共 112 个角色版本。一次带走 1–4 册，按你选的顺序学习。
+- **默认书单**：胡特陪你学习 HSK 1 的 101–104 册，每册 60 句，共 240 句。
 
-网页使用英文指引，角色名和例句保留中文。
+![学习材料页：左侧是四位伙伴和插画，右侧是默认四册书单及中英例句、拼音预览](docs/images/shelf.png)
 
-| 入口 | 用途 | 何时使用 |
-| --- | --- | --- |
-| First-time setup | 检查设备兼容性，安装系统与首批学习资源 | 首次配置兼容设备 |
-| Customize cover | 裁剪头像、填写姓名并预览工牌 | 更换个人封面 |
-| Sync learning materials | 选择角色和词书，预览例句并同步 | 日常换书、换角色 |
+<a id="setup"></a>
+## 1. First-time setup｜第一次安装
 
-> 首次初始化会覆盖原系统和资源，不自动备份，原有进度可能丢失。日常更新请使用后两个入口，不要重复初始化。
+适用于兼容的 **FoloToy AI Passport（ESP32-C3、8 MiB、240 × 320 竖屏）**。准备一根能传输数据的 USB 线，只连接要配置的那台设备。
 
-## 从源码开始
+> [!WARNING]
+> 首次安装会覆盖原系统和学习材料，不会自动备份，原有进度可能丢失。已装好 HSK Storybook 的同学，请直接看第 2 或第 3 节。
 
-目标硬件为 FoloToy AI Passport：ESP32-C3、8 MiB Flash、无 PSRAM、240 × 320 竖屏。主机需要 Python 3.10+ 和 Node.js 22+。以下命令从仓库根目录执行，无需连接设备。
+![首次安装页：右侧说明下方是 Set up device 按钮](docs/images/setup.png)
 
-```sh
-npm --prefix web ci
-npm --prefix web run build
-npm --prefix web test
-python -B tools/layout_v2.py --check
-```
+1. **决定第一批学什么。** 用默认四册就留在本页。想换书，先去第三页选好，再切回本页，不要提前点更新。
+2. 点击右侧 **Set up device**。浏览器弹出串口列表时，选中学习机，点击「连接」。
+3. 等兼容性检查结束，核对设备和覆盖提示后再确认。写入、校验和重启期间不要拔线、刷新或关页。
+4. 看到 **Update complete. Device started.** 就可以开始学习。想换成个人封面，接着看下一节。
 
-先构建再测试，构建会生成浏览器使用的串口和校验依赖。测试覆盖封面像素转换、裁剪、数据完整性和更新后的启动确认，不代替实机验收。
+<a id="cover"></a>
+## 2. Customize cover｜换照片和姓名
 
-### 编译固件（可选）
+![封面页：左侧选照片、填写双语姓名及调整裁剪，右侧预览工牌并更新](docs/images/editor.png)
 
-在已激活的 ESP-IDF 5.5.3 环境中，对新检出的源码执行：
+1. 点 **Choose photo** 选择 JPG、PNG 或 WebP。想重新选，点 **Remove photo** 移除当前照片。
+2. 把示例姓名改成自己的。**Show name in your language** 显示母语姓名，**Show Chinese name** 显示中文名。没有中文名？取消第二项即可。
+3. 看着右侧 **Device preview** 调整构图。用 **Zoom** 调大小，再用 **Horizontal focus** 和 **Vertical focus** 左右、上下调整取景。
+4. 检查照片和姓名，点击 **Update cover**。只替换封面，不动词书、音频和进度。
 
-```sh
-cd firmware
-idf.py set-target esp32c3
-idf.py build
-```
+<a id="books"></a>
+## 3. Sync learning materials｜换伙伴、换书、调整顺序
 
-编译只生成固件，不会生成词书、图库或发布清单，也不会写入设备。
+**先选伙伴，再选书。** 切换伙伴会重置为推荐四册。向下滚动到 **Choose vocabulary books**，点击已选的书取消选择，再按学习顺序点选想要的书。卡片上的 `#1`、`#2` 是顺序。选满四册后，先取消一本，其他书才可以点。
 
-### 开发者使用本地服务（非离线单文件版）
+![书单示例：只勾选 101 和 103，右侧显示两册共 120 句及更新按钮](docs/images/books.png)
 
-按[操作手册](docs/15-V2本地操作手册.md)准备有权使用的工牌图层和完整 V2 资源目录，再从仓库根目录执行：
+**照着试一次：只带 101 和 103 两册。**
 
-```sh
-python -B tools/v2/v2stage.py --verify-only
-python -B tools/serve.py
-```
+1. 点击 **Select 4 recommended books** 恢复推荐书单，然后分别点 **102** 和 **104** 取消选择。
+2. 在 **Your bookshelf** 确认显示 `Book 101 → Book 103`，共 **120 句**。用 **Flashcard preview** 切换书册，拖动滑块抽看几句。
+3. 等容量检查完成，点击 **Update study buddy and books**。这会用当前书单**替换整套旧书单**，保留系统、个人封面和学习记录。想保留的书也要勾选。
 
-校验通过后，用桌面 Chrome 或 Edge 打开 <http://127.0.0.1:8766/>。不要直接双击 HTML，也不要把整个工作目录暴露为静态网站。学习机日常使用无需运行该服务。
+> 日常更新可能直接开始写入，没有第二次确认。请先核对预览，等设备启动后再拔线。
 
-## 许可与再分发
+## 遇到问题？
 
-本项目的原创代码与文档采用 [MIT 许可证](LICENSE)。允许使用、修改、分发和商业使用；分发软件副本或其实质性部分时，须保留版权声明和许可声明。
+| 看到的情况 | 怎么做 |
+| --- | --- |
+| **Preview only** 或没有串口可选 | 用桌面 Chrome / Edge 打开完整文件，检查数据线，关闭占用设备的其他窗口。 |
+| **This device is already initialized** | 设备已经装好，没有重复写入。直接换封面或换书即可。 |
+| 显示 100%，但提示 **Startup not confirmed** | 写入已通过校验，但网页没确认启动。先看设备屏幕，不要急着重装。 |
 
-固件保留 [FoloToy 原始 MIT 声明](firmware/LICENSE)，字体遵循 [SIL OFL 1.1](firmware/assets/fonts/OFL.txt)。第三方组件遵循各自的许可。项目的 MIT 许可不授予商标、校徽、角色插画、配音或教学素材的使用权。
+更多说明见[详细使用指南](docs/使用指南.md)，包括如何重新排序、处理灰色按钮和判断写入结果。
+
+---
+
+原创代码与文档采用 [MIT 许可](LICENSE)。固件保留 [FoloToy 原始声明](firmware/LICENSE)，字体遵循 [SIL OFL 1.1](firmware/assets/fonts/OFL.txt)。第三方组件遵循各自许可；商标、校徽、角色插画、配音和教学素材不在本项目 MIT 授权范围内。
